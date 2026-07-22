@@ -172,3 +172,7 @@ general LibreOffice limitation.
   Python interpreter, not a defect in the formulas themselves. If you hit
   this: select the affected cell(s) and press F2 then Enter (or delete and
   retype the formula) to force a fresh, individual calculation.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
