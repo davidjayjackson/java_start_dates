@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Registers PERIODSTARTS / WEEKSTART / MONTHSTART / QUARTERSTART / YEARSTART
+  under org.openoffice.Office.CalcAddIns/AddInInfo.
+
+  CompatibilityName is mandatory for every function: it is the stable,
+  locale-independent token LibreOffice writes into XLS/XLSX add-in call
+  records on save. Without it, the DisplayName (which can be localized) is
+  used for that round-trip instead, and reopening the file in a session with
+  a different UI locale silently loses the formula.
+-->
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry"
+                     xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                     oor:name="CalcAddIns"
+                     oor:package="org.openoffice.Office">
+  <node oor:name="AddInInfo">
+    <node oor:name="org.libreoffice.calc.periodstarts.PeriodStarts" oor:op="replace">
+      <node oor:name="AddInFunctions">
+
+        <node oor:name="PERIODSTARTS" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en">PERIODSTARTS</value></prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Computes period start dates (week, month, quarter, year) for a range of dates.</value>
+          </prop>
+          <prop oor:name="Category"><value>Date&amp;Time</value></prop>
+          <prop oor:name="CompatibilityName">
+            <value xml:lang="en">PERIODSTARTS</value>
+          </prop>
+          <node oor:name="Parameters">
+            <node oor:name="dates" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">Dates</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Column or range of date serials, date-formatted cells, or date strings.</value>
+              </prop>
+            </node>
+            <node oor:name="columns" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">Columns</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">W/WEEK, M/MONTH, Q/QUARTER, Y/YEAR, comma/space separated. Default "W,M,Q,Y".</value>
+              </prop>
+            </node>
+            <node oor:name="weekStart" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">WeekStart</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Day the week begins: 1 = Sunday, 2 = Monday (default).</value>
+              </prop>
+            </node>
+            <node oor:name="fiscalYearStartMonth" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">FiscalYearStartMonth</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Month the fiscal year begins, 1-12. Default 1 (calendar year).</value>
+              </prop>
+            </node>
+            <node oor:name="includeHeaders" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">IncludeHeaders</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">TRUE to prepend a header row with column labels. Default FALSE.</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+
+        <node oor:name="WEEKSTART" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en">WEEKSTART</value></prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Returns the start date of the week containing the given date.</value>
+          </prop>
+          <prop oor:name="Category"><value>Date&amp;Time</value></prop>
+          <prop oor:name="CompatibilityName">
+            <value xml:lang="en">WEEKSTART</value>
+          </prop>
+          <node oor:name="Parameters">
+            <node oor:name="date" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">Date</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">A date serial, date-formatted cell, or date string.</value>
+              </prop>
+            </node>
+            <node oor:name="weekStart" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">WeekStart</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Day the week begins: 1 = Sunday, 2 = Monday (default).</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+
+        <node oor:name="MONTHSTART" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en">MONTHSTART</value></prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Returns the first day of the month containing the given date.</value>
+          </prop>
+          <prop oor:name="Category"><value>Date&amp;Time</value></prop>
+          <prop oor:name="CompatibilityName">
+            <value xml:lang="en">MONTHSTART</value>
+          </prop>
+          <node oor:name="Parameters">
+            <node oor:name="date" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">Date</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">A date serial, date-formatted cell, or date string.</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+
+        <node oor:name="QUARTERSTART" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en">QUARTERSTART</value></prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Returns the first day of the fiscal quarter containing the given date.</value>
+          </prop>
+          <prop oor:name="Category"><value>Date&amp;Time</value></prop>
+          <prop oor:name="CompatibilityName">
+            <value xml:lang="en">QUARTERSTART</value>
+          </prop>
+          <node oor:name="Parameters">
+            <node oor:name="date" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">Date</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">A date serial, date-formatted cell, or date string.</value>
+              </prop>
+            </node>
+            <node oor:name="fiscalYearStartMonth" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">FiscalYearStartMonth</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Month the fiscal year begins, 1-12. Default 1 (calendar year).</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+
+        <node oor:name="YEARSTART" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en">YEARSTART</value></prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Returns the first day of the fiscal year containing the given date.</value>
+          </prop>
+          <prop oor:name="Category"><value>Date&amp;Time</value></prop>
+          <prop oor:name="CompatibilityName">
+            <value xml:lang="en">YEARSTART</value>
+          </prop>
+          <node oor:name="Parameters">
+            <node oor:name="date" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">Date</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">A date serial, date-formatted cell, or date string.</value>
+              </prop>
+            </node>
+            <node oor:name="fiscalYearStartMonth" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">FiscalYearStartMonth</value></prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Month the fiscal year begins, 1-12. Default 1 (calendar year).</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+
+      </node>
+    </node>
+  </node>
+</oor:component-data>

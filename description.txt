@@ -1,0 +1,3 @@
+PERIODSTARTS, WEEKSTART, MONTHSTART, QUARTERSTART, and YEARSTART: LibreOffice Calc
+functions that compute period start dates (week, month, quarter, year, with
+optional fiscal-year offsets) from a column of input dates.

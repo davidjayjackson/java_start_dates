@@ -1,0 +1,72 @@
+/*
+ * XPeriodStarts.idl
+ *
+ * UNOIDL definition for the PeriodStarts Calc Add-In.
+ *
+ * This is the single source of truth for the add-in's UNO interface. It is
+ * compiled by build.sh (via the LibreOffice SDK's unoidl-write tool) into a
+ * type registry (PeriodStarts.uno.rdb) bundled into the .oxt, which
+ * PeriodStartsAddIn.py implements via PyUNO's dynamic dispatch -- no
+ * generated stub class is needed for a Python component the way a Java one
+ * needs javamaker output, but the type still has to be registered for
+ * cross-language (Python <-> Calc's C++ core) argument marshalling.
+ *
+ * Method names intentionally have no "get" prefix (PERIODSTARTS, not
+ * getPeriodStarts): Calc resolves an add-in's spreadsheet function name
+ * from CalcAddIn.xcu, but the xcu's AddInFunctions node name must match the
+ * real interface method name exactly, and matching it to the same string
+ * users type keeps that mapping obvious to read.
+ *
+ * All optional parameters are typed "any" rather than long/string/boolean so
+ * that PeriodStartsAddIn.py can distinguish "omitted" from an explicit
+ * value, which is required to apply the documented defaults.
+ */
+
+module org { module libreoffice { module calc { module periodstarts {
+
+interface XPeriodStarts
+{
+    /** Array function: computes period start dates for a column/range of input dates.
+
+        @param dates
+            Range of date serials, date-formatted cells, or ISO/US date strings.
+        @param columns
+            Optional. Comma/space separated selector of W/WEEK, M/MONTH, Q/QUARTER,
+            Y/YEAR (case-insensitive). Default "W,M,Q,Y".
+        @param weekStart
+            Optional. 1 = Sunday, 2 = Monday (default).
+        @param fiscalYearStartMonth
+            Optional. 1-12, default 1 (calendar year).
+        @param includeHeaders
+            Optional. TRUE to prepend a header row. Default FALSE.
+     */
+    sequence< sequence<any> > PERIODSTARTS(
+        [in] sequence< sequence<any> > dates,
+        [in] any columns,
+        [in] any weekStart,
+        [in] any fiscalYearStartMonth,
+        [in] any includeHeaders
+    );
+
+    /** Scalar: most recent occurrence of weekStart's day-of-week, inclusive. */
+    any WEEKSTART( [in] any date, [in] any weekStart );
+
+    /** Scalar: first day of the calendar month. */
+    any MONTHSTART( [in] any date );
+
+    /** Scalar: first day of the fiscal quarter containing date. */
+    any QUARTERSTART( [in] any date, [in] any fiscalYearStartMonth );
+
+    /** Scalar: first day of the fiscal year containing date. */
+    any YEARSTART( [in] any date, [in] any fiscalYearStartMonth );
+};
+
+service PeriodStarts
+{
+    interface XPeriodStarts;
+
+    /** All add-ins must implement this service. */
+    service com::sun::star::sheet::AddIn;
+};
+
+}; }; }; };
