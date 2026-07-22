@@ -1,3 +1,4 @@
-/build/
+/build/*
+!/build/PeriodStarts.oxt
 __pycache__/
 *.pyc
