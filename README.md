@@ -9,6 +9,8 @@ A UNO Calc Add-In, written in pure Python, that computes period start dates
 of input dates. Zero third-party dependencies (stdlib only), MIT licensed,
 cross-platform (Linux, Windows) — anywhere LibreOffice's bundled Python runs.
 
+Built with [Claude Code](https://claude.com/claude-code).
+
 See [TUTORIAL.md](TUTORIAL.md) for a walkthrough with a real sample dataset
 and screenshots.
 
