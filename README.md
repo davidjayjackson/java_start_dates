@@ -101,11 +101,11 @@ configuration into `build/PeriodStarts.oxt`. No compiled bytecode step —
 Python UNO components ship as source and are loaded directly by
 LibreOffice's bundled interpreter (PyUNO).
 
-Note on `XPeriodStarts.idl`: even though Python doesn't need a generated
-stub class the way a Java implementation would, the interface still has to
-be compiled into a UNO type registry — cross-language (Python ↔ Calc's C++
-core) argument marshalling needs that type information, so hand-waving the
-IDL step isn't an option.
+Note on `XPeriodStarts.idl`: even though the Python component is loaded
+directly from source with no generated stub class, the interface still has
+to be compiled into a UNO type registry — cross-language (Python ↔ Calc's
+C++ core) argument marshalling needs that type information, so hand-waving
+the IDL step isn't an option.
 
 ## Installing
 
